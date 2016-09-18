@@ -102,4 +102,73 @@ If you use option one, you are free to change the following options. Just add th
 **Notes concerning deleteOldVersion:** 
 * This option only deletes your main app file (e. g. the old jar file). Any other files created by your app (preferences, ...) will not be touched by this.
 * Due to a limitation of Windows, the app can't actually delete itself (due to file locking). This is why we implemented a workaround that unfortunately needs further action on your side:
-If the option is set to true, the updated app version will be launched with an additional startup parameter _"deleteFile=PathToOldJar"_. The only thing you need to do is to call `UpdateChecker.completeUpdate(String[] startupArgs)` aand it will do the rest.
+If the option is set to true, the updated app version will be launched with an additional startup parameter _"deleteFile=PathToOldJar"_. The only thing you need to do is to call `UpdateChecker.completeUpdate(String[] startupArgs)` and it will do the rest.
+
+# Final Code
+If you did everything correctly, your code could look like this:
+
+```java
+public class Config{
+    public static final String groupId = "myGroupId";
+    public static final String artifactId = "myFancyArtifact";
+    public static final String packaging = "jar";
+    public static final String classifier = "jar-with-dependencies";
+    public static final URL getMavenBaseURL(){
+        URL res = null;
+	try {
+	    res = new URL("http://dl.bintray.com/vatbub/fokprojectsSnapshots");
+        } catch (MalformedURLException e) {
+	    log.getLogger().log(Level.SEVERE, "An error occurred", e);
+	}
+
+	return res;
+    }
+}
+
+// File MainClass.java
+
+import common.UpdateChecker;
+
+public class MainClass(){
+    public static void main(String[] args){
+        // Complete previous updates
+        UpdateChecker.completeUpdate(args);
+
+        // Check for new updates
+        Thread updateThread = new Thread() {
+            @Override
+            public void run() {
+                UpdateInfo update = UpdateChecker.isUpdateAvailable(...);
+                if (update.showAlert) {
+                    Platform.runLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            new UpdateAvailableDialog(update);
+                        }
+                    });
+                }
+            }
+        };
+        updateThread.start();
+
+        // Do your stuff
+    }
+
+    public void checkForUpdatesButtonHandler(){
+        // Check for new version ignoring ignored updates
+        Thread updateThread = new Thread() {
+            @Override
+            public void run() {
+                UpdateInfo update = UpdateChecker.isUpdateAvailableCompareAppVersion(...);
+                Platform.runLater(new Runnable() {
+                    @Override
+                    public void run() {
+                        new UpdateAvailableDialog(update);
+                    }
+                });
+            }
+        };
+        updateThread.start();
+    }
+}
+```
