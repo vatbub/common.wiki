@@ -56,3 +56,9 @@ Just call `isUpdateAvailable(repoBaseURL, mavenGroupID, mavenArtifactID, mavenCl
 * `UpdateInfo.fileSizeInMB`: The file size of teh update in Megabytes.
 
 **Note:** If you have a packaging that differs from _jar_ you need to call `isUpdateAvailable(repoBaseURL, mavenGroupID, mavenArtifactID, mavenClassifier, packaging)`
+
+### If the user decides to ignore an update...
+... you call `UpdateChecker.ignoreUpdate(versionToIgnore)` and specify `UpdateInfo.toVersion` as the version to be ignored. This tells the library to ignore that particular version in the future.
+
+## Mode 2 (Ignore-setting is overridden)
+The procedure is the very same as for mode 1, except that you call `UpdateChecker.isUpdateAvailableCompareAppVersion(...)` instead.
