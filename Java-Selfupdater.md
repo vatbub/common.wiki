@@ -1,0 +1,43 @@
+This artifact can enable your app to update itself. Follow this article to see how.
+# Prerequisites
+The only (but very challenging) prerequisite is that you publish your app to a public Maven Repository. If you don't know what Maven is, visit [this article](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html).
+
+If you don't have your own maven repository, you might want to have a look at [Bintray](https://bintray.com/) or [Jitpack](https://jitpack.io/). They are both free hosters for maven repos as long as your project is open source.
+
+# Preparing the app config
+You need to tell the UpdateChecker the `groupId`, `artifactId` and `packaging` of your app and the base url of your maven repository. If you use bintray, this would be _http://dl.bintray.com/<yourUsername>/<yourRepoName>_
+If you use a custom classifier (e. g. _"jar-with-dependencies"_), you need to specify that too.
+The `groupId` and `artifactId` are obviously entirely chosen by you, the packaging is usually `jar` if you did not specify anything else in your _POM_.
+
+You can choose any way to save this info in your app but we suggest a Config class which might look like that:
+
+```java
+public class Config{
+    public static final String groupId = "myGroupId";
+    public static final String artifactId = "myFancyArtifact";
+    public static final String packaging = "jar";
+    public static final String classifier = "jar-with-dependencies";
+    public static final URL getMavenBaseURL(){
+        URL res = null;
+	try {
+	    res = new URL("http://dl.bintray.com/vatbub/fokprojectsSnapshots");
+        } catch (MalformedURLException e) {
+	    log.getLogger().log(Level.SEVERE, "An error occurred", e);
+	}
+
+	return res;
+    }
+}
+```
+
+# The two ways to check for updates
+There are two modes of update checking. One, where the user may ignore an update and the other where that setting is overridden. An example:
+* The user runs v0.0.1
+* You call the UpdateChecker at the beginning of you `main`-method.
+* Version 0.0.2 is published
+* The user is prompted to update to v0.0.2 but currently has no time to do the update, so he clicks the _ignore_ button.
+* Now, the user will not be prompted anymore at application startup to upgrade to that particular version.
+* If you publish another update (let's say v0.0.3), the user will be prompted again, as he only ignored the update to v0.0.2
+* Anyway, you might want to place a button in your app that is called _Check for updates_.
+* If the user clicks that button, the ÙpdateChecker` will be called in the second mode and the user will be prompted for an update even if he ignored it.
+
