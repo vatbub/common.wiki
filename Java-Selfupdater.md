@@ -102,7 +102,7 @@ If you use option one, you are free to change the following options. Just add th
 **Notes concerning deleteOldVersion:** 
 * This option only deletes your main app file (e. g. the old jar file). Any other files created by your app (preferences, ...) will not be touched by this.
 * Due to a limitation of Windows, the app can't actually delete itself (due to file locking). This is why we implemented a workaround that unfortunately needs further action on your side:
-If the option is set to true, the updated app version will be launched with an additional startup parameter _"deleteFile=PathToOldJar"_. The only thing you need to do is to call `UpdateChecker.completeUpdate(String[] startupArgs)` and it will do the rest.
+If the option is set to true, the updated app version will be launched with an additional startup parameter _"deleteFile=PathToOldJar"_. The only thing you need to do is to call `UpdateChecker.completeUpdate(String[] startupArgs)` in your `main`-method and it will do the rest.
 
 # Final Code
 If you did everything correctly, your code could look like this:
