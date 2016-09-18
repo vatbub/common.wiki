@@ -2,7 +2,7 @@ This artifact can enable your app to update itself. Follow this article to see h
 # Prerequisites
 The only (but very challenging) prerequisite is that you publish your app to a public Maven Repository. If you don't know what Maven is, visit [this article](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html).
 
-If you don't have your own maven repository, you might want to have a look at [Bintray](https://bintray.com/) or [Jitpack](https://jitpack.io/). They are both free hosters for maven repos as long as your project is open source.
+If you don't have your own public maven repository, you might want to have a look at [Bintray](https://bintray.com/) or [Jitpack](https://jitpack.io/). They are both free hosters for maven repos as long as your project is open source.
 
 # Preparing the app config
 You need to tell the UpdateChecker the `groupId`, `artifactId` and `packaging` of your app and the base url of your maven repository. If you use bintray, this would be _http://dl.bintray.com/<yourUsername>/<yourRepoName>_
