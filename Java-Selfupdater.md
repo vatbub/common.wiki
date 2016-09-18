@@ -41,3 +41,18 @@ There are two modes of update checking. One, where the user may ignore an update
 * Anyway, you might want to place a button in your app that is called _Check for updates_.
 * If the user clicks that button, the ÙpdateChecker` will be called in the second mode and the user will be prompted for an update even if he ignored it.
 
+# The actual call to check for updates
+You usually want to call the ÙpdateChecker` in a secondary thread to prevent your gui from freezing while update info is downloaded from your repo.
+
+## Mode 1 (ignored updates are really ignored)
+Just call `isUpdateAvailable(repoBaseURL, mavenGroupID, mavenArtifactID, mavenClassifier)` and place your config from earlier on in there. The resulting `UpdateInfo`-object will tell you everything about the current state:
+* `UpdateInfo.mavenRepoBaseURL`: The repo url you specified
+* `UpdateInfo.mavenGroupID`: The groupId you specified
+* `UpdateInfo.mavenArtifactId`: The artifactId you specified
+* `UpdateInfo.mavenClassifier`: The classifier you specified
+* `UpdateInfo.packaging`: The packaging you specified or `"jar"` if you didn't specify anything
+* **`UpdateInfo.showAlert`: Tells you if you should display an update prompt to the user**
+* `UpdateInfo.toVersion`: The version of the app installed after updating
+* `UpdateInfo.fileSizeInMB`: The file size of teh update in Megabytes.
+
+**Note:** If you have a packaging that differs from _jar_ you need to call `isUpdateAvailable(repoBaseURL, mavenGroupID, mavenArtifactID, mavenClassifier, packaging)`
