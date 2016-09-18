@@ -62,3 +62,44 @@ Just call `isUpdateAvailable(repoBaseURL, mavenGroupID, mavenArtifactID, mavenCl
 
 ## Mode 2 (Ignore-setting is overridden)
 The procedure is the very same as for mode 1, except that you call `UpdateChecker.isUpdateAvailableCompareAppVersion(...)` instead.
+
+# Download an update
+
+If the user decides to apply an update he was prompted for, you just call `UpdateChecker.downloadAndInstallUpdate(updateToInstall)` with `updateToInstall` beeing just that `UpdateInfo`-object you get when calling `isUpdateAvailable(...)` or `isUpdateAvailableCompareAppVersion(...)`. 
+
+## Add a progress gui and additional download options
+While the above call is the simplest one, the user gets stuck with no information about the download- and installation progress. This might be bad especially when the user has a slow internet connection or errors occur. This is why you might want to include a progress gui. To do so, you have two options:
+1. If you wish to have a completely customized gui and full control over the download options: Create any gui-class that implements the `UpdateProgressDialog`-interface and call `UpdateChecker.downloadAndInstallUpdate(updateToInstall, guiInstance)`
+2. If you are lazy, you can use the predefined gui for that. In that case just call `new UpdateAvailableDialog(updateToInstall)`
+
+Beware that the second option handles the entire user interaction so your code should look similar to that (of you use the 2nd option):
+
+```java
+Thread updateThread = new Thread() {
+    @Override
+    public void run() {
+        UpdateInfo update = UpdateChecker.isUpdateAvailable(...);
+        if (update.showAlert) {
+            Platform.runLater(new Runnable() {
+                @Override
+                public void run() {
+                    new UpdateAvailableDialog(update);
+                }
+            });
+        }
+    }
+};
+updateThread.start();
+```
+
+If you use the secont option, all of the following options will be automatically set to their default values. If you still wish to customize them, you will need to subclass `UpdateAvailableDialog` and make your changes there.
+
+If you use option one, you are free to change the following options. Just add them to your call of `downloadAndInstallUpdate(...)`:
+* `UpdateProgressDialog guiInstance`: The instance of your custom gui where the update progress should be shown.
+* `boolean launchUpdateAfterInstall`: If `true`, the updated app version will be automatically launched after the download. (Default value: `true`)
+* `boolean deleteOldVersion`: If `true`, the old app version will be deleted after the update finishes.
+
+**Notes concerning deleteOldVersion:** 
+* This option only deletes your main app file (e. g. the old jar file). Any other files created by your app (preferences, ...) will not be touched by this.
+* Due to a limitation of Windows, the app can't actually delete itself (due to file locking). This is why we implemented a workaround that unfortunately needs further action on your side:
+If the option is set to true, the updated app version will be launched with an additional startup parameter _"deleteFile=PathToOldJar"_. The only thing you need to do is to call `UpdateChecker.completeUpdate(String[] startupArgs)` aand it will do the rest.
