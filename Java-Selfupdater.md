@@ -39,10 +39,10 @@ There are two modes of update checking. One, where the user may ignore an update
 * Now, the user will not be prompted anymore at application startup to upgrade to that particular version.
 * If you publish another update (let's say v0.0.3), the user will be prompted again, as he only ignored the update to v0.0.2
 * Anyway, you might want to place a button in your app that is called _Check for updates_.
-* If the user clicks that button, the ÙpdateChecker` will be called in the second mode and the user will be prompted for an update even if he ignored it.
+* If the user clicks that button, the `UpdateChecker` will be called in the second mode and the user will be prompted for an update even if he ignored it.
 
 # The actual call to check for updates
-You usually want to call the ÙpdateChecker` in a secondary thread to prevent your gui from freezing while update info is downloaded from your repo.
+You usually want to call the `UpdateChecker` in a secondary thread to prevent your gui from freezing while update info is downloaded from your repo.
 
 ## Mode 1 (ignored updates are really ignored)
 Just call `isUpdateAvailable(repoBaseURL, mavenGroupID, mavenArtifactID, mavenClassifier)` and place your config from earlier on in there. The resulting `UpdateInfo`-object will tell you everything about the current state:
