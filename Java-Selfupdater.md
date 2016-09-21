@@ -4,6 +4,44 @@ The only (but very challenging) prerequisite is that you publish your app to a p
 
 If you don't have your own public maven repository, you might want to have a look at [Bintray](https://bintray.com/) or [Jitpack](https://jitpack.io/). They are both free hosters for maven repos as long as your project is open source.
 
+# Adding version info to your MANIFEST.MF
+You will need to command maven to put the versioning info into the MANIFEST.MF of your jar file. To do so, you need to configure the `maven-assembly-plugin` as follows:
+```xml
+<build>
+    ...
+    <plugins>
+        ...
+        <plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <archive>
+                                <manifest>
+                                    <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                                    <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                                </manifest>
+                                <manifestEntries>
+                                    <Implementation-Build>${buildNumber}</Implementation-Build>
+                                    <Custom-Implementation-Build>${buildNumber}</Custom-Implementation-Build>
+                                </manifestEntries>
+                            </archive>
+                            ...
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+    ...
+    </plugins>
+</build>
+```
+
 # Preparing the app config
 You need to tell the UpdateChecker the `groupId`, `artifactId` and `packaging` of your app and the base url of your maven repository. If you use bintray, this would be _http://dl.bintray.com/<yourUsername>/<yourRepoName>_
 If you use a custom classifier (e. g. _"jar-with-dependencies"_), you need to specify that too.
