@@ -2,6 +2,6 @@ The very first thing to do is to tell the library the name of your app. This nam
 ```java
 Common.setAppName(myappname);
 ```
-This shoudl be one of the first things your application does as many features of the libraray actually depend on the app name and will throw an exception if no name was defined.
+This should be one of the first things your application does as many features of the libraray actually depend on the app name and will throw an exception if no name was defined.
 
 Next, you might want to [check for updates](https://github.com/vatbub/common/wiki/Java-Selfupdater), save preferences, log events or do many other things that the library can do for you. Just have a look at the [JavaDoc](http://vatbubmvnsites.s3-website-us-west-2.amazonaws.com/common/0.0.21-SNAPSHOT/site/common/apidocs/index.html).
