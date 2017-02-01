@@ -1,7 +1,11 @@
 _*Note:* This is a template, but you may use it without any modification for your projects or even link to this page directly. Just make sure to comply with the [License](https://github.com/vatbub/common/blob/master/LICENSE.txt)._
 
 # Scope of this document
-A priori, this document applies to any project that is published under the maven group id `com.github.vatbub`. For a up-to-date list of projects visit our [Bintray release repository](https://bintray.com/vatbub/fokprojectsReleases).
+* A priori, this document applies to any project that is published under the maven group id `com.github.vatbub`. For a up-to-date list of projects visit our [Bintray release repository](https://bintray.com/vatbub/fokprojectsReleases).
+* However, if you were linked to this page from any other project, this document applies to that project too.
+* In any case, this document only applies to the submission of bugs, issues and feature requests for this project using its anonymous interface.
+* It does *not* apply to bugs, issues and feature requests submitted using the webinterface on GitHub.
+* It does *not* apply neither to any other parts of the project. Other parts of the project might be subject to other privacy policies.
 
 # Logs
 ## What are the application logs
